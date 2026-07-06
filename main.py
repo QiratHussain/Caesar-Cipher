@@ -39,10 +39,8 @@ def cipher(message, shift,direction):
 
 
 
-
-
-
 #===========================================================
+print(logo)
 while True:
     direction=input("Do you want to encode or decode a message?\n").lower()
     message=input("Type your message: \n").lower()
