@@ -23,14 +23,17 @@ a8"     "" 88 88P'    "8a 88P'    "8a a8P_____88 88P'   "Y8
 def cipher(message, shift,direction):
     output=""
     for letter in message:
-        if 'encode' in direction:
-            shifted= alphabets.index(letter)+int(shift)
-        elif 'decode'in direction:
-            shifted= alphabets.index(letter)-int(shift)
-        else :
-            shifted= alphabets.index(letter)
-        shifted %= len(alphabets)
-        output+=alphabets[shifted]
+        if letter not in alphabets:
+            output+=letter
+        else:  
+            if 'encode' in direction:
+                shifted= alphabets.index(letter)+int(shift)
+            elif 'decode'in direction:
+                shifted= alphabets.index(letter)-int(shift)
+            else :
+                shifted= alphabets.index(letter)
+            shifted %= len(alphabets)
+            output+=alphabets[shifted]
     print(f"Message= {output}")
 
 
