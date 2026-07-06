@@ -19,3 +19,9 @@ a8"     "" 88 88P'    "8a 88P'    "8a a8P_____88 88P'   "Y8
               88                                             
               88                                             
 '''
+#===========================================================
+direction=input("Do you want to encode or decode a message?\n")
+message=input("Type your message: \n")
+shift= input("How many shifts do you want? \n")
+cipher(message,shift,direction)
+restart=("Do you want to continue or not?\n")
