@@ -22,7 +22,6 @@ a8"     "" 88 88P'    "8a 88P'    "8a a8P_____88 88P'   "Y8
 #============================================================
 def cipher(message, shift,direction):
     output=""
-    
     for letter in message:
         if 'encode' in direction:
             shifted= alphabets.index(letter)+int(shift)
@@ -41,8 +40,12 @@ def cipher(message, shift,direction):
 
 
 #===========================================================
-direction=input("Do you want to encode or decode a message?\n").lower()
-message=input("Type your message: \n").lower()
-shift= input("How many shifts do you want? \n")
-cipher(message,shift,direction)
-restart=("Do you want to continue or not?\n").lower()
+while True:
+    direction=input("Do you want to encode or decode a message?\n").lower()
+    message=input("Type your message: \n").lower()
+    shift= input("How many shifts do you want? \n")
+    cipher(message,shift,direction)
+    restart=input("Do you want to continue or not?\n").lower()
+    if 'yes' not in restart:
+        print("Good bye")
+        break;
